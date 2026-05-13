@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloura Candles</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:#f8f1ea;
+color:#3b2b22;
+}
+header{
+background:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.logo{
+font-size:30px;
+font-weight:bold;
+}
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+.products{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+padding:20px;
+}
+.card{
+background:white;
+width:280px;
+padding:15px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:10px;
+}
+button{
+background:#7b5235;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+}
+.form-section{
+background:white;
+max-width:700px;
+margin:40px auto;
+padding:30px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+input, textarea, select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:20px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+#qr{
+margin-top:20px;
+text-align:center;
+}
+footer{
+text-align:center;
+padding:20px;
+margin-top:30px;
+background:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VELOURA</div>
+<div>Luxury Handmade Candles ✨</div>
+</header>
+
+<section class="hero">
+<h1>Order Premium Handmade Candles</h1>
+<p>Easy ordering • Online payment • QR tracking</p>
+</section>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1200&auto=format&fit=crop">
+<h3>Vanilla Dream</h3>
+<p>₹299</p>
+<button onclick="selectProduct('Vanilla Dream')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1630563451961-ac2ff27616ab?q=80&w=1200&auto=format&fit=crop">
+<h3>Rose Blush</h3>
+<p>₹349</p>
+<button onclick="selectProduct('Rose Blush')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608181831718-8d4cbf6f8080?q=80&w=1200&auto=format&fit=crop">
+<h3>Lavender Calm</h3>
+<p>₹399</p>
+<button onclick="selectProduct('Lavender Calm')">Order Now</button>
+</div>
+
+</section>
+
+<section class="form-section">
+<h2>Customer Order Form</h2>
+
+<form id="orderForm">
+
+<label>Customer Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input type="text" id="phone" required>
+
+<label>Address</label>
+<textarea id="address" required></textarea>
+
+<label>Select Product</label>
+<select id="product">
+<option>Vanilla Dream</option>
+<option>Rose Blush</option>
+<option>Lavender Calm</option>
+</select>
+
+<label>Payment Method</label>
+<select>
+<option>UPI</option>
+<option>Cash on Delivery</option>
+</select>
+
+<button type="submit">Generate Order QR</button>
+
+</form>
+
+<div id="qr"></div>
+
+</section>
+
+<footer>
+© 2026 Veloura Candles
+</footer>
+
+<script>
+function selectProduct(product){
+document.getElementById("product").value = product;
+window.scrollTo({top:700, behavior:'smooth'});
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let address = document.getElementById("address").value;
+let product = document.getElementById("product").value;
+
+let qrData = `
+Customer: ${name}
+Phone: ${phone}
+Address: ${address}
+Product: ${product}
+`;
+
+document.getElementById("qr").innerHTML = "<h3>Order QR Generated ✅</h3>";
+
+new QRCode(document.getElementById("qr"), {
+text: qrData,
+width: 220,
+height: 220
+});
+
+});
+</script>
+
+</body>
+</html>
